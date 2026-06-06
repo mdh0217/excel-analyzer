@@ -16,7 +16,7 @@
   --bg:          #0a0a0f;
   --glass:       rgba(255,255,255,0.04);
   --glass-2:     rgba(255,255,255,0.07);
-  --gb:          rgba(255,255,255,0.08);  /* glass border */
+  --gb:          rgba(255,255,255,0.08);
   --accent:      #6366f1;
   --accent-2:    #8b5cf6;
   --accent-3:    #06b6d4;
@@ -30,6 +30,50 @@
   --r-sm:        10px;
   --r-lg:        24px;
   --ease:        cubic-bezier(0.4, 0, 0.2, 1);
+  /* theme-aware */
+  --header-bg:   rgba(10,10,15,0.85);
+  --modal-bg:    #0d0d1a;
+  --chart-grid:  rgba(255,255,255,0.04);
+  --chart-tick:  #475569;
+  --select-bg:   #141420;
+  --select-opt:  #1a1a2e;
+}
+
+/* ── Themes ──────────────────────────────────────────────────────── */
+[data-theme="pure-black"] {
+  --bg: #000000; --glass: rgba(255,255,255,0.05); --glass-2: rgba(255,255,255,0.09);
+  --gb: rgba(255,255,255,0.1); --text: #f1f5f9; --text-2: #94a3b8; --text-3: #4b5563;
+  --header-bg: rgba(0,0,0,0.95); --modal-bg: #111111;
+  --chart-grid: rgba(255,255,255,0.06); --chart-tick: #4b5563;
+  --select-bg: #1a1a1a; --select-opt: #222222;
+}
+[data-theme="deep-green"] {
+  --bg: #0a1a0a; --glass: rgba(16,185,129,0.05); --glass-2: rgba(16,185,129,0.09);
+  --gb: rgba(16,185,129,0.14); --text: #ecfdf5; --text-2: #86efac; --text-3: #4ade80;
+  --header-bg: rgba(10,26,10,0.88); --modal-bg: #0d2b0d;
+  --chart-grid: rgba(16,185,129,0.07); --chart-tick: #4ade80;
+  --select-bg: #0d2b0d; --select-opt: #143d14;
+}
+[data-theme="light"] {
+  --bg: #f0f4f8; --glass: rgba(255,255,255,0.85); --glass-2: rgba(255,255,255,0.95);
+  --gb: rgba(0,0,0,0.09); --text: #1e293b; --text-2: #475569; --text-3: #94a3b8;
+  --header-bg: rgba(240,244,248,0.92); --modal-bg: #ffffff;
+  --chart-grid: rgba(0,0,0,0.05); --chart-tick: #64748b;
+  --select-bg: #f1f5f9; --select-opt: #e2e8f0;
+}
+[data-theme="midnight-blue"] {
+  --bg: #0d1b2a; --glass: rgba(56,189,248,0.05); --glass-2: rgba(56,189,248,0.09);
+  --gb: rgba(56,189,248,0.12); --text: #e0f2fe; --text-2: #7dd3fc; --text-3: #38bdf8;
+  --header-bg: rgba(13,27,42,0.88); --modal-bg: #1b2838;
+  --chart-grid: rgba(56,189,248,0.06); --chart-tick: #38bdf8;
+  --select-bg: #1b2838; --select-opt: #243447;
+}
+[data-theme="dark-purple"] {
+  --bg: #13001a; --glass: rgba(167,139,250,0.05); --glass-2: rgba(167,139,250,0.09);
+  --gb: rgba(167,139,250,0.15); --text: #f5f3ff; --text-2: #c4b5fd; --text-3: #a78bfa;
+  --header-bg: rgba(19,0,26,0.88); --modal-bg: #1e0029;
+  --chart-grid: rgba(167,139,250,0.07); --chart-tick: #a78bfa;
+  --select-bg: #1e0029; --select-opt: #2d003d;
 }
 
 html { scroll-behavior: smooth; }
@@ -74,7 +118,7 @@ body {
 /* ── Header ──────────────────────────────────────────────────────── */
 .header {
   position: sticky; top: 0; z-index: 100;
-  background: rgba(10,10,15,0.8);
+  background: var(--header-bg);
   backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--gb);
 }
@@ -388,52 +432,127 @@ body {
 .col-tag-empty       { font-size:13px; color:var(--text-3); font-style:italic; }
 
 /* AI Analysis */
-.ai-summary {
-  background: linear-gradient(135deg,rgba(99,102,241,0.07),rgba(139,92,246,0.05));
-  border: 1px solid rgba(99,102,241,0.2);
+.ai-sections { display: flex; flex-direction: column; gap: 14px; }
+.ai-section {
   border-radius: var(--r-sm); padding: 20px 22px;
-  font-size: 14px; line-height: 1.78; color: var(--text);
-  margin-bottom: 20px; position: relative;
+  transition: all 0.2s;
 }
-.ai-summary::before {
-  content: '"'; position: absolute; top: 6px; left: 14px;
-  font-size: 44px; color: rgba(99,102,241,0.18);
-  font-family: Georgia, serif; line-height: 1;
+.ai-section:hover { filter: brightness(1.05); }
+.ai-section-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 14px;
 }
-.ai-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 14px; }
-.ai-icard {
-  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
-  border-radius: var(--r-sm); padding: 18px 20px; transition: all 0.2s;
+.ai-section-icon { font-size: 18px; line-height: 1; }
+.ai-section-title {
+  font-size: 13px; font-weight: 700; letter-spacing: -0.1px;
 }
-.ai-icard:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1); }
-.ai-label {
-  display: flex; align-items: center; gap: 7px;
-  font-size: 11px; font-weight: 600; text-transform: uppercase;
-  letter-spacing: 0.8px; color: var(--text-3); margin-bottom: 12px;
+.ai-sec-summary {
+  background: linear-gradient(135deg,rgba(99,102,241,0.08),rgba(139,92,246,0.05));
+  border: 1px solid rgba(99,102,241,0.22);
 }
-.ai-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
-.ai-label.insights      .ai-dot { background: #818cf8; }
-.ai-label.anomalies     .ai-dot { background: #fbbf24; }
-.ai-label.recommendations .ai-dot { background: #34d399; }
-.ai-label.quality       .ai-dot { background: #22d3ee; }
-.ai-items { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-.ai-items li {
-  font-size: 13px; line-height: 1.65; color: var(--text-2);
-  padding-left: 14px; position: relative;
+.ai-sec-summary .ai-section-title { color: #818cf8; }
+.ai-sec-summary .ai-sec-body { font-size: 14px; line-height: 1.8; color: var(--text); }
+.ai-sec-insights {
+  background: rgba(6,182,212,0.05);
+  border: 1px solid rgba(6,182,212,0.18);
 }
-.ai-items li::before {
-  content: ''; position: absolute; left: 0; top: 9px;
-  width: 5px; height: 5px; border-radius: 50%;
-  background: var(--accent); opacity: 0.55;
+.ai-sec-insights .ai-section-title { color: #22d3ee; }
+.ai-sec-anomalies {
+  background: rgba(245,158,11,0.06);
+  border: 1px solid rgba(245,158,11,0.22);
 }
-.quality-badge {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 6px 14px; border-radius: 20px;
-  font-size: 13px; font-weight: 600;
+.ai-sec-anomalies .ai-section-title { color: #fbbf24; }
+.ai-sec-recommendations {
+  background: rgba(16,185,129,0.05);
+  border: 1px solid rgba(16,185,129,0.2);
 }
-.q-good   { background:rgba(16,185,129,0.12); color:#34d399; border:1px solid rgba(52,211,153,0.28); }
-.q-normal { background:rgba(245,158,11,0.12); color:#fbbf24; border:1px solid rgba(251,191,36,0.28); }
-.q-bad    { background:rgba(239,68,68,0.12);  color:#f87171; border:1px solid rgba(248,113,113,0.28);}
+.ai-sec-recommendations .ai-section-title { color: #34d399; }
+.ai-item-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.ai-item-list li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13.5px; line-height: 1.7; color: var(--text-2);
+}
+.ai-item-num {
+  flex-shrink: 0; width: 22px; height: 22px;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; margin-top: 1px;
+}
+.ai-sec-insights   .ai-item-num { background: rgba(6,182,212,0.15);  color: #22d3ee; }
+.ai-sec-anomalies  .ai-item-num { background: rgba(245,158,11,0.15); color: #fbbf24; }
+.ai-sec-recommendations .ai-item-num { background: rgba(16,185,129,0.15); color: #34d399; }
+
+/* ── Sheet / Column Confirm steps ────────────────────────────────── */
+.step-card {
+  max-width: 760px; margin: 80px auto; padding: 0 24px;
+}
+.step-heading {
+  font-size: 22px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 6px;
+}
+.step-sub { font-size: 14px; color: var(--text-2); margin-bottom: 28px; }
+.sheet-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+.sheet-btn {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+  color: var(--text); font-size: 14px; font-weight: 600; padding: 14px 28px;
+  border-radius: var(--r-sm); cursor: pointer; transition: all 0.2s; font-family: inherit;
+  display: flex; align-items: center; gap: 10px;
+}
+.sheet-btn:hover {
+  background: rgba(99,102,241,0.12); border-color: rgba(99,102,241,0.4); color: #818cf8;
+}
+.col-confirm-table { width: 100%; border-collapse: collapse; }
+.col-confirm-table th {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px;
+  color: var(--text-3); border-bottom: 1px solid rgba(255,255,255,0.07);
+  padding: 10px 14px; text-align: left; background: rgba(255,255,255,0.02);
+}
+.col-confirm-table td { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.col-confirm-table tr:last-child td { border-bottom: none; }
+.col-confirm-table tr:hover td { background: rgba(255,255,255,0.02); }
+.col-name-cell { font-size: 13px; font-weight: 600; color: var(--text); }
+.col-samples { font-size: 11.5px; color: var(--text-3); line-height: 1.5; }
+.col-type-select {
+  background: var(--select-bg); border: 1px solid var(--gb);
+  color: var(--text); font-size: 13px; padding: 7px 12px; border-radius: 8px;
+  font-family: inherit; cursor: pointer; min-width: 150px;
+  -webkit-appearance: none; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2394a3b8' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center;
+  padding-right: 30px;
+}
+.col-type-select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(99,102,241,0.2); }
+.col-type-select option { background: var(--select-opt); color: var(--text); padding: 6px; }
+.conf-badge {
+  display: inline-block; font-size: 10px; font-weight: 700;
+  padding: 2px 7px; border-radius: 10px; margin-left: 6px; vertical-align: middle;
+}
+.conf-high   { background: rgba(16,185,129,0.15); color: #34d399; }
+.conf-medium { background: rgba(245,158,11,0.15); color: #fbbf24; }
+.conf-low    { background: rgba(239,68,68,0.12);  color: #f87171; }
+.confirm-hint {
+  font-size: 12.5px; color: var(--text-3); margin-bottom: 20px; line-height: 1.7;
+  background: rgba(99,102,241,0.06); border: 1px solid rgba(99,102,241,0.15);
+  border-radius: var(--r-sm); padding: 12px 16px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border: none; color: #fff; font-size: 14px; font-weight: 700;
+  padding: 14px 36px; border-radius: var(--r-sm); cursor: pointer;
+  font-family: inherit; transition: all 0.2s; letter-spacing: -0.2px;
+}
+.btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+.btn-ghost {
+  background: transparent; border: 1px solid rgba(255,255,255,0.12);
+  color: var(--text-2); font-size: 13px; font-weight: 500;
+  padding: 12px 24px; border-radius: var(--r-sm); cursor: pointer;
+  font-family: inherit; transition: all 0.2s; margin-right: 10px;
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.06); color: var(--text); }
+.col-confirm-actions { display: flex; align-items: center; padding-top: 24px; }
+.detected-summary {
+  font-size: 12.5px; color: var(--text-2); margin-bottom: 18px;
+  padding: 10px 14px; background: rgba(255,255,255,0.03);
+  border-radius: var(--r-sm); border: 1px solid rgba(255,255,255,0.06);
+}
 
 /* Charts */
 .charts-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(420px,1fr)); gap: 20px; margin-bottom: 20px; }
@@ -444,11 +563,24 @@ body {
 }
 .chart-card:hover { background: var(--glass-2); box-shadow: 0 8px 32px rgba(0,0,0,0.25); }
 .chart-title {
-  font-size: 12px; font-weight: 600; color: var(--text-2);
-  margin-bottom: 18px; text-transform: uppercase; letter-spacing: 0.6px;
-  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 700; color: var(--text);
+  margin-bottom: 20px; letter-spacing: -0.2px;
+  display: flex; align-items: center; gap: 10px;
 }
-.ct-dot { width: 7px; height: 7px; border-radius: 50%; }
+.ct-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+/* Preview toggle */
+.preview-footer { text-align: center; padding: 16px 0 4px; }
+.btn-preview-toggle {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+  color: var(--text-2); font-size: 13px; font-weight: 500;
+  padding: 8px 24px; border-radius: 20px; cursor: pointer;
+  transition: all 0.2s; font-family: inherit; letter-spacing: -0.1px;
+}
+.btn-preview-toggle:hover {
+  background: rgba(255,255,255,0.08); color: var(--text);
+  border-color: rgba(255,255,255,0.2);
+}
 .chart-container { position: relative; height: 220px; }
 .no-chart-box {
   display: flex; flex-direction: column; align-items: center;
@@ -493,10 +625,158 @@ body {
   .upload-hero h1 { font-size: 34px; letter-spacing: -0.8px; }
   .action-bar { flex-direction: column; gap: 12px; align-items: flex-start; }
   .loading-card { padding: 40px 28px; }
-  .ai-grid { grid-template-columns: 1fr; }
   .kpi-grid { grid-template-columns: repeat(2,1fr); }
   .header-sub { display: none; }
 }
+
+/* ── Chart Detail Button ───────────────────────────────────────────── */
+.btn-chart-detail {
+  margin-left: auto; flex-shrink: 0;
+  padding: 4px 10px; border-radius: 6px;
+  background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.22);
+  color: #818cf8; font-size: 11px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; font-family: inherit;
+}
+.btn-chart-detail:hover { background: rgba(99,102,241,0.18); }
+
+/* ── Chart Modal ───────────────────────────────────────────────────── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 500;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  align-items: center; justify-content: center; padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+.modal-container {
+  background: var(--modal-bg); border: 1px solid var(--gb);
+  border-radius: 20px; width: 100%; max-width: 1080px;
+  max-height: 92vh; display: flex; flex-direction: column;
+  overflow: hidden;
+  animation: modal-in 0.22s var(--ease) both;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+}
+@keyframes modal-in {
+  from { opacity:0; transform:scale(0.96) translateY(14px); }
+  to   { opacity:1; transform:scale(1)    translateY(0); }
+}
+.modal-header {
+  display:flex; align-items:center; gap:12px;
+  padding:18px 22px; border-bottom:1px solid rgba(255,255,255,0.07);
+  flex-shrink:0;
+}
+.modal-title { font-size:15px; font-weight:700; flex:1; }
+.modal-close {
+  width:30px; height:30px; border-radius:7px;
+  background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);
+  color:var(--text-2); cursor:pointer; font-size:14px;
+  display:flex; align-items:center; justify-content:center;
+  transition:all 0.2s; font-family:inherit;
+}
+.modal-close:hover { background:rgba(239,68,68,0.12); color:#f87171; border-color:rgba(239,68,68,0.3); }
+.modal-controls {
+  padding:12px 22px; border-bottom:1px solid rgba(255,255,255,0.06);
+  display:flex; gap:10px; flex-wrap:wrap; align-items:center; flex-shrink:0;
+}
+.period-tabs, .quick-dates, .chart-type-btns { display:flex; gap:3px; }
+.period-tab, .quick-date-btn, .chart-type-btn {
+  padding:5px 11px; border-radius:6px;
+  background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);
+  color:var(--text-3); font-size:12px; font-weight:500;
+  cursor:pointer; transition:all 0.18s; font-family:inherit;
+}
+.period-tab.active { background:rgba(99,102,241,0.14); border-color:rgba(99,102,241,0.38); color:#818cf8; }
+.quick-date-btn.active { background:rgba(6,182,212,0.1); border-color:rgba(6,182,212,0.3); color:#22d3ee; }
+.chart-type-btn.active { background:rgba(16,185,129,0.1); border-color:rgba(16,185,129,0.3); color:#34d399; }
+.period-tab:hover:not(.active), .quick-date-btn:hover:not(.active),
+.chart-type-btn:hover:not(.active) { background:rgba(255,255,255,0.07); color:var(--text-2); }
+.modal-sep { width:1px; height:20px; background:rgba(255,255,255,0.08); align-self:center; flex-shrink:0; }
+.date-range { display:flex; align-items:center; gap:6px; }
+.date-input {
+  padding:5px 9px; border-radius:6px;
+  background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1);
+  color:var(--text); font-size:12px; font-family:inherit;
+  color-scheme:dark; outline:none;
+}
+.date-input:focus { border-color:rgba(99,102,241,0.4); }
+.date-sep { font-size:12px; color:var(--text-3); }
+.btn-modal-export {
+  margin-left:auto; display:inline-flex; align-items:center; gap:6px;
+  padding:5px 12px; border-radius:6px;
+  background:rgba(99,102,241,0.1); border:1px solid rgba(99,102,241,0.25);
+  color:#818cf8; font-size:12px; font-weight:600;
+  cursor:pointer; transition:all 0.2s; font-family:inherit; flex-shrink:0;
+}
+.btn-modal-export:hover { background:rgba(99,102,241,0.2); }
+.modal-chart-wrap {
+  flex:1; padding:20px 22px; min-height:380px;
+  position:relative; overflow:hidden;
+}
+.modal-loading {
+  display:none; position:absolute; inset:0;
+  align-items:center; justify-content:center;
+  background:rgba(13,13,26,0.65); font-size:13px; color:var(--text-3);
+  gap:10px;
+}
+.modal-loading.show { display:flex; }
+.modal-spin {
+  width:18px; height:18px; border-radius:50%;
+  border:2px solid transparent;
+  border-top-color:var(--accent); border-right-color:rgba(99,102,241,0.2);
+  animation:ring-spin 0.8s linear infinite;
+}
+
+/* ── Theme Button & Panel ──────────────────────────────────────────── */
+.theme-wrap { position:relative; }
+.btn-theme {
+  display:flex; align-items:center; gap:6px;
+  padding:6px 13px; border-radius:8px;
+  background:var(--glass); border:1px solid var(--gb);
+  color:var(--text-2); font-size:13px; font-weight:500;
+  cursor:pointer; transition:all 0.2s; font-family:inherit;
+}
+.btn-theme:hover { background:var(--glass-2); color:var(--text); }
+.theme-panel {
+  display:none; position:absolute; top:calc(100% + 8px); right:0;
+  background:var(--modal-bg); border:1px solid var(--gb);
+  border-radius:14px; padding:16px; min-width:220px;
+  box-shadow:0 16px 48px rgba(0,0,0,0.5);
+  z-index:200; animation:modal-in 0.18s var(--ease) both;
+}
+.theme-panel.open { display:block; }
+.theme-panel-title {
+  font-size:11px; font-weight:700; color:var(--text-3);
+  text-transform:uppercase; letter-spacing:0.8px; margin-bottom:12px;
+}
+.theme-list { display:flex; flex-direction:column; gap:4px; }
+.theme-item {
+  display:flex; align-items:center; gap:10px;
+  padding:8px 10px; border-radius:8px;
+  cursor:pointer; transition:all 0.15s;
+  border:1px solid transparent;
+}
+.theme-item:hover { background:var(--glass-2); }
+.theme-item.active { background:rgba(99,102,241,0.1); border-color:rgba(99,102,241,0.3); }
+.theme-swatch {
+  width:22px; height:22px; border-radius:6px; flex-shrink:0;
+  border:1px solid rgba(255,255,255,0.15);
+}
+.theme-item-name { font-size:13px; font-weight:500; color:var(--text-2); }
+.theme-item.active .theme-item-name { color:var(--text); }
+.theme-check { margin-left:auto; color:#818cf8; font-size:13px; display:none; }
+.theme-item.active .theme-check { display:block; }
+
+/* Light theme overrides */
+[data-theme="light"] .data-table th { color: var(--text-3); background: rgba(0,0,0,0.02); border-bottom-color: rgba(0,0,0,0.08); }
+[data-theme="light"] .data-table td { color: var(--text-2); border-bottom-color: rgba(0,0,0,0.04); }
+[data-theme="light"] .data-table td:first-child { color: var(--text); }
+[data-theme="light"] .data-table tr:hover td { background: rgba(0,0,0,0.02); }
+[data-theme="light"] .kpi-card { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+[data-theme="light"] .orb { opacity: 0.06; }
+[data-theme="light"] .grid-overlay { opacity: 0.4; background-image: linear-gradient(rgba(0,0,0,0.06) 1px,transparent 1px), linear-gradient(90deg,rgba(0,0,0,0.06) 1px,transparent 1px); }
+[data-theme="light"] .upload-zone { border-color: rgba(0,0,0,0.12); }
+[data-theme="light"] .upload-zone:hover { border-color: rgba(99,102,241,0.5); }
+[data-theme="light"] .error-card { background: rgba(239,68,68,0.05); }
+[data-theme="light"] .preview-th { color: #6366f1 !important; background: rgba(99,102,241,0.06) !important; }
 </style>
 </head>
 <body>
@@ -518,7 +798,16 @@ body {
         <div class="brand-icon">📊</div>
         <span class="brand-name">딩비 DataLens</span>
       </div>
-      <span class="header-sub">엑셀 자동 분석 · by 딩비</span>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span class="header-sub">엑셀 자동 분석 · by 딩비</span>
+        <div class="theme-wrap">
+          <button class="btn-theme" id="btnTheme" title="테마 변경">🎨 테마</button>
+          <div class="theme-panel" id="themePanel">
+            <div class="theme-panel-title">테마 선택</div>
+            <div class="theme-list" id="themeList"></div>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -569,7 +858,37 @@ body {
       </div>
     </section>
 
-    <!-- ── ② Loading ─────────────────────────────────────────────── -->
+    <!-- ── ② 시트 선택 ──────────────────────────────────────────── -->
+    <section id="sheetSection" style="display:none">
+      <div class="step-card">
+        <div class="glass-card">
+          <div class="step-heading">시트를 선택해주세요</div>
+          <div class="step-sub">엑셀 파일에 여러 시트가 있습니다. 분석할 시트를 선택하세요.</div>
+          <div class="sheet-grid" id="sheetGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ③ 컬럼 확인 ──────────────────────────────────────────── -->
+    <section id="columnSection" style="display:none">
+      <div class="step-card">
+        <div class="glass-card">
+          <div class="step-heading">컬럼 유형 확인</div>
+          <div class="step-sub">AI가 감지한 컬럼 유형을 확인하고, 잘못된 경우 수정해주세요.</div>
+          <div class="confirm-hint" id="confirmHint"></div>
+          <div class="detected-summary" id="detectedSummary"></div>
+          <div class="table-wrap" style="margin-bottom:0">
+            <table class="col-confirm-table" id="columnTable"></table>
+          </div>
+          <div class="col-confirm-actions">
+            <button class="btn-ghost" id="btnBackToSheet">← 뒤로</button>
+            <button class="btn-primary" id="btnStartAnalysis">🚀 분석 시작</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ④ Loading ─────────────────────────────────────────────── -->
     <section class="loading-section" id="loadingSection">
       <div class="loading-card">
         <div class="spinner-wrap">
@@ -628,8 +947,7 @@ body {
             <div class="csub">AI가 데이터를 분석하고 인사이트를 제공합니다</div>
           </div>
         </div>
-        <div class="ai-summary" id="aiSummary"></div>
-        <div class="ai-grid" id="aiGrid"></div>
+        <div class="ai-sections" id="aiSections"></div>
       </div>
 
       <!-- Charts -->
@@ -655,11 +973,14 @@ body {
           <div class="card-head-icon">🗂</div>
           <div class="card-head-text">
             <div class="ctitle">데이터 미리보기</div>
-            <div class="csub">상위 10행</div>
+            <div class="csub" id="previewSub">상위 10행</div>
           </div>
         </div>
         <div class="table-wrap">
           <table class="data-table" id="previewTable"></table>
+        </div>
+        <div class="preview-footer" id="previewFooter" style="display:none">
+          <button class="btn-preview-toggle" id="previewToggleBtn">자세히 보기 ▼</button>
         </div>
       </div>
 
@@ -667,65 +988,133 @@ body {
   </div><!-- /.main -->
 </div><!-- /.layout -->
 
+<!-- ── Chart Detail Modal ──────────────────────────────────────────── -->
+<div class="modal-overlay" id="chartModal">
+  <div class="modal-container">
+    <div class="modal-header">
+      <span class="modal-title" id="modalTitle">차트 상세 보기</span>
+      <button class="modal-close" id="modalCloseBtn">✕</button>
+    </div>
+    <div class="modal-controls" id="modalControls">
+      <div class="period-tabs" id="periodTabs">
+        <button class="period-tab active" data-period="day">일별</button>
+        <button class="period-tab" data-period="week">주별</button>
+        <button class="period-tab" data-period="month">월별</button>
+      </div>
+      <div class="modal-sep"></div>
+      <div class="quick-dates">
+        <button class="quick-date-btn active" data-quick="all">전체</button>
+        <button class="quick-date-btn" data-quick="30">최근 30일</button>
+        <button class="quick-date-btn" data-quick="90">최근 90일</button>
+      </div>
+      <div class="date-range">
+        <input type="date" class="date-input" id="modalStartDate">
+        <span class="date-sep">~</span>
+        <input type="date" class="date-input" id="modalEndDate">
+      </div>
+      <div class="modal-sep"></div>
+      <div class="chart-type-btns">
+        <button class="chart-type-btn active" data-ctype="line">라인</button>
+        <button class="chart-type-btn" data-ctype="bar">바</button>
+        <button class="chart-type-btn" data-ctype="area">영역</button>
+      </div>
+      <button class="btn-modal-export" id="btnModalExport">⬇ 엑셀 다운로드</button>
+    </div>
+    <div class="modal-chart-wrap">
+      <canvas id="modalChart"></canvas>
+      <div class="modal-loading" id="modalLoading">
+        <div class="modal-spin"></div> 데이터 로딩 중...
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 /* ── State ─────────────────────────────────────────────────────────── */
-let currentFileId = null;
+let currentFileId   = null;
+let currentSheet    = null;
+let currentColData  = [];   // [{name, type, confidence, samples}]
+let _previewAll     = [];
+let _previewExpanded = false;
 const chartInstances = {};
 let loadInterval = null;
 let loadStep = 0;
 
 const STEPS = [
-  { label: '파일 파싱 중...',       sub: '데이터 구조를 읽고 있습니다' },
-  { label: '컬럼 유형 감지 중...',  sub: '매출·재고·주문 데이터를 식별합니다' },
-  { label: 'AI 분석 요청 중...',    sub: 'Claude가 인사이트를 생성합니다' },
+  { label: '파일 파싱 중...',        sub: '데이터 구조를 읽고 있습니다' },
+  { label: '전처리 중...',           sub: '합계 행 제거, 숫자 정제를 수행합니다' },
+  { label: 'AI 분석 요청 중...',     sub: 'AI가 인사이트를 생성합니다' },
   { label: '차트 데이터 준비 중...', sub: '시각화 요소를 구성합니다' },
+];
+
+const COL_TYPE_OPTIONS = [
+  { value: 'date',      label: '📅 날짜' },
+  { value: 'sales',     label: '💰 매출/금액' },
+  { value: 'inventory', label: '📦 재고' },
+  { value: 'orders',    label: '📋 주문' },
+  { value: 'product',   label: '🏷 상품명' },
+  { value: 'quantity',  label: '🔢 수량' },
+  { value: 'customer',  label: '👤 고객/거래처' },
+  { value: 'numeric',   label: '📐 기타 수치' },
+  { value: 'other',     label: '✖ 제외' },
 ];
 
 /* ── DOM refs ──────────────────────────────────────────────────────── */
 const $ = id => document.getElementById(id);
 const uploadSection  = $('uploadSection');
+const sheetSection   = $('sheetSection');
+const columnSection  = $('columnSection');
 const uploadZone     = $('uploadZone');
 const fileInput      = $('fileInput');
 const loadingSection = $('loadingSection');
 const errorSection   = $('errorSection');
 const resultsSection = $('resultsSection');
 
+/* ── Section visibility helper ─────────────────────────────────────── */
+function showOnly(section) {
+  [uploadSection, sheetSection, columnSection, loadingSection, resultsSection].forEach(s => {
+    s.style.display = 'none';
+  });
+  section.style.display = section === loadingSection ? 'flex' : 'block';
+}
+
 /* ── Upload zone events ────────────────────────────────────────────── */
 uploadZone.addEventListener('click', () => fileInput.click());
-fileInput.addEventListener('change', e => e.target.files[0] && uploadFile(e.target.files[0]));
+fileInput.addEventListener('change', e => e.target.files[0] && startUpload(e.target.files[0]));
 uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('drag-over'); });
 uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
 uploadZone.addEventListener('drop', e => {
   e.preventDefault();
   uploadZone.classList.remove('drag-over');
-  if (e.dataTransfer.files[0]) uploadFile(e.dataTransfer.files[0]);
+  if (e.dataTransfer.files[0]) startUpload(e.dataTransfer.files[0]);
 });
 
 /* ── Buttons ───────────────────────────────────────────────────────── */
 $('btnReset').addEventListener('click', () => {
-  resultsSection.style.display = 'none';
-  uploadSection.style.display  = 'block';
-  errorSection.style.display   = 'none';
+  showOnly(uploadSection);
   fileInput.value = '';
-  currentFileId = null;
+  currentFileId = null; currentSheet = null; currentColData = [];
+  errorSection.style.display = 'none';
   Object.values(chartInstances).forEach(c => c.destroy());
   for (const k in chartInstances) delete chartInstances[k];
 });
 $('btnDownload').addEventListener('click', () => {
   if (currentFileId) window.location.href = `/download/${currentFileId}`;
 });
+$('btnBackToSheet').addEventListener('click', () => {
+  showOnly(sheetSection);
+});
+$('btnStartAnalysis').addEventListener('click', runAnalysis);
 
 /* ── Loading ───────────────────────────────────────────────────────── */
-function startLoading() {
-  uploadSection.style.display  = 'none';
-  errorSection.style.display   = 'none';
-  resultsSection.style.display = 'none';
-  loadingSection.style.display = 'flex';
+function startLoading(steps) {
+  if (steps) STEPS.splice(0, STEPS.length, ...steps);
+  showOnly(loadingSection);
   loadStep = 0;
   tick();
   loadInterval = setInterval(() => {
     if (loadStep < STEPS.length - 1) { loadStep++; tick(); }
-  }, 1900);
+  }, 1800);
 }
 
 function stopLoading() {
@@ -740,33 +1129,176 @@ function tick() {
   $('progressFill').style.width = Math.round(((loadStep + 1) / STEPS.length) * 100) + '%';
 }
 
-/* ── Upload ────────────────────────────────────────────────────────── */
-async function uploadFile(file) {
-  startLoading();
+/* ── Error ─────────────────────────────────────────────────────────── */
+function showError(msg) {
+  errorSection.style.display = 'block';
+  $('errorMsg').textContent = msg;
+}
+
+/* ══ STEP 1: 파일 업로드 ════════════════════════════════════════════ */
+async function startUpload(file) {
+  errorSection.style.display = 'none';
+  startLoading([
+    { label: '파일 업로드 중...',   sub: '파일을 서버에 전송합니다' },
+    { label: '시트 분석 중...',     sub: '엑셀 시트 구조를 확인합니다' },
+  ]);
+
   const fd = new FormData();
   fd.append('file', file);
+
   try {
     const resp = await fetch('/upload', { method: 'POST', body: fd });
     const data = await resp.json();
     stopLoading();
     if (!resp.ok || !data.success) {
-      uploadSection.style.display = 'block';
-      showError(data.error || '분석 중 오류가 발생했습니다.');
+      showOnly(uploadSection);
+      showError(data.error || '업로드 중 오류가 발생했습니다.');
       return;
     }
     currentFileId = data.file_id;
-    renderResults(data);
-    resultsSection.style.display = 'block';
+
+    if (data.is_multi_sheet) {
+      renderSheetSelect(data.sheets);
+      showOnly(sheetSection);
+    } else {
+      currentSheet = data.sheets[0] === '(CSV)' ? null : data.sheets[0];
+      await loadColumns(currentSheet);
+    }
   } catch (e) {
     stopLoading();
-    uploadSection.style.display = 'block';
+    showOnly(uploadSection);
     showError('서버와 통신 중 오류가 발생했습니다: ' + e.message);
   }
 }
 
-function showError(msg) {
-  errorSection.style.display = 'block';
-  $('errorMsg').textContent = msg;
+/* ══ STEP 2: 시트 선택 ══════════════════════════════════════════════ */
+function renderSheetSelect(sheets) {
+  $('sheetGrid').innerHTML = sheets.map(name => `
+    <button class="sheet-btn" onclick="selectSheet(${JSON.stringify(name)})">
+      📋 ${escHtml(name)}
+    </button>`).join('');
+}
+
+async function selectSheet(sheetName) {
+  currentSheet = sheetName;
+  await loadColumns(sheetName);
+}
+
+/* ══ STEP 2.5: 컬럼 감지 ════════════════════════════════════════════ */
+async function loadColumns(sheetName) {
+  startLoading([
+    { label: '시트 로딩 중...',   sub: '데이터를 읽고 있습니다' },
+    { label: '컬럼 분석 중...',   sub: 'AI가 컬럼 유형을 감지합니다' },
+  ]);
+
+  try {
+    const resp = await fetch('/columns', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ file_id: currentFileId, sheet_name: sheetName }),
+    });
+    const data = await resp.json();
+    stopLoading();
+    if (!resp.ok || !data.success) {
+      showOnly(sheetSection.style.display !== 'none' ? sheetSection : uploadSection);
+      showError(data.error || '컬럼 감지 중 오류가 발생했습니다.');
+      return;
+    }
+    currentColData = data.columns;
+    renderColumnConfirm(data.columns, data.rows);
+    showOnly(columnSection);
+  } catch (e) {
+    stopLoading();
+    showOnly(uploadSection);
+    showError('서버와 통신 중 오류가 발생했습니다: ' + e.message);
+  }
+}
+
+function renderColumnConfirm(cols, totalRows) {
+  // 요약 배지
+  const counts = {};
+  cols.forEach(c => { counts[c.type] = (counts[c.type] || 0) + 1; });
+  const known = COL_TYPE_OPTIONS
+    .filter(o => o.value !== 'other' && o.value !== 'numeric' && counts[o.value])
+    .map(o => `${o.label} ${counts[o.value]}개`).join(' · ');
+  $('detectedSummary').textContent =
+    `총 ${cols.length}개 컬럼, ${totalRows.toLocaleString('ko-KR')}행 · 감지됨: ${known || '특수 컬럼 없음'}`;
+
+  // 안내 문구 — 낮은 신뢰도 컬럼 있으면 표시
+  const lowConf = cols.filter(c => c.confidence < 0.6 && c.type !== 'other');
+  $('confirmHint').textContent = lowConf.length
+    ? `⚠️ "${lowConf.map(c=>c.name).join('", "')}" 컬럼이 불확실하게 감지됐습니다. 아래에서 올바른 유형을 선택해주세요.`
+    : '✅ 컬럼 유형이 자동으로 감지됐습니다. 잘못된 경우 드롭다운에서 수정 후 분석을 시작하세요.';
+
+  // 테이블
+  const opts = COL_TYPE_OPTIONS.map(o =>
+    `<option value="${o.value}">${o.label}</option>`
+  ).join('');
+
+  let html = `<thead><tr>
+    <th>컬럼명</th><th>샘플 데이터</th><th>유형 (수정 가능)</th>
+  </tr></thead><tbody>`;
+
+  cols.forEach((col, i) => {
+    const confClass = col.confidence >= 0.8 ? 'conf-high'
+                    : col.confidence >= 0.5 ? 'conf-medium' : 'conf-low';
+    const confLabel = col.confidence >= 0.8 ? '확실' : col.confidence >= 0.5 ? '보통' : '불확실';
+    const selOpts = COL_TYPE_OPTIONS.map(o =>
+      `<option value="${o.value}" ${o.value === col.type ? 'selected' : ''}>${o.label}</option>`
+    ).join('');
+    const samples = col.samples.map(s => escHtml(String(s))).join(', ');
+    html += `<tr>
+      <td class="col-name-cell">
+        ${escHtml(col.name)}
+        ${col.confidence > 0 ? `<span class="conf-badge ${confClass}">${confLabel}</span>` : ''}
+      </td>
+      <td class="col-samples">${samples || '—'}</td>
+      <td><select class="col-type-select" data-col="${escHtml(col.name)}">${selOpts}</select></td>
+    </tr>`;
+  });
+
+  $('columnTable').innerHTML = html + '</tbody>';
+}
+
+/* ══ STEP 3: 분석 실행 ═══════════════════════════════════════════════ */
+async function runAnalysis() {
+  const mapping = {};
+  document.querySelectorAll('.col-type-select').forEach(sel => {
+    mapping[sel.dataset.col] = sel.value;
+  });
+
+  startLoading([
+    { label: '데이터 전처리 중...', sub: '합계 행 제거, 숫자 정제를 수행합니다' },
+    { label: 'AI 분석 요청 중...',  sub: 'AI가 인사이트를 생성합니다' },
+    { label: '차트 생성 중...',     sub: '시각화 요소를 구성합니다' },
+    { label: '결과 정리 중...',     sub: '거의 다 됐습니다' },
+  ]);
+
+  try {
+    const resp = await fetch('/analyze', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        file_id: currentFileId,
+        sheet_name: currentSheet,
+        column_mapping: mapping,
+      }),
+    });
+    const data = await resp.json();
+    stopLoading();
+    if (!resp.ok || !data.success) {
+      showOnly(columnSection);
+      showError(data.error || '분석 중 오류가 발생했습니다.');
+      return;
+    }
+    renderResults(data);
+    showOnly(resultsSection);
+    errorSection.style.display = 'none';
+  } catch (e) {
+    stopLoading();
+    showOnly(columnSection);
+    showError('서버와 통신 중 오류가 발생했습니다: ' + e.message);
+  }
 }
 
 /* ── Render ────────────────────────────────────────────────────────── */
@@ -808,36 +1340,97 @@ function renderDetected(detected) {
 }
 
 function renderAI(ai) {
-  $('aiSummary').textContent = ai.summary || '분석 요약이 없습니다.';
-  const grid = $('aiGrid');
-  grid.innerHTML = '';
+  const wrap = $('aiSections');
+  wrap.innerHTML = '';
 
-  [
-    { key: 'insights',        label: '핵심 인사이트', cls: 'insights' },
-    { key: 'anomalies',       label: '이상값 감지',   cls: 'anomalies' },
-    { key: 'recommendations', label: '권장 조치',     cls: 'recommendations' },
-  ].forEach(({ key, label, cls }) => {
-    const items = ai[key] || [];
-    if (!items.length) return;
-    grid.innerHTML += `
-      <div class="ai-icard">
-        <div class="ai-label ${cls}"><span class="ai-dot"></span>${label}</div>
-        <ul class="ai-items">${items.map(i => `<li>${i}</li>`).join('')}</ul>
+  const summary = ai.summary || '분석 요약이 없습니다.';
+  wrap.innerHTML += `
+    <div class="ai-section ai-sec-summary">
+      <div class="ai-section-header">
+        <span class="ai-section-icon">📊</span>
+        <span class="ai-section-title">핵심 요약</span>
+      </div>
+      <div class="ai-sec-body">${escHtml(summary)}</div>
+    </div>`;
+
+  const insights = Array.isArray(ai.insights) ? ai.insights : [];
+  if (insights.length) {
+    const items = insights.map((t, i) => `
+      <li>
+        <span class="ai-item-num">${i + 1}</span>
+        <span>${escHtml(t)}</span>
+      </li>`).join('');
+    wrap.innerHTML += `
+      <div class="ai-section ai-sec-insights">
+        <div class="ai-section-header">
+          <span class="ai-section-icon">💡</span>
+          <span class="ai-section-title">주요 인사이트</span>
+        </div>
+        <ul class="ai-item-list">${items}</ul>
       </div>`;
-  });
+  }
 
-  if (ai.data_quality) {
-    const q = ai.data_quality;
-    const cls = (q.includes('좋음')||q.includes('우수')||q.includes('good')) ? 'q-good'
-              : (q.includes('나쁨')||q.includes('불량')||q.includes('bad'))  ? 'q-bad'
-              : 'q-normal';
-    grid.innerHTML += `
-      <div class="ai-icard">
-        <div class="ai-label quality"><span class="ai-dot"></span>데이터 품질</div>
-        <span class="quality-badge ${cls}">● ${q}</span>
+  const anomalies = Array.isArray(ai.anomalies) ? ai.anomalies : [];
+  if (anomalies.length) {
+    const items = anomalies.map((t, i) => `
+      <li>
+        <span class="ai-item-num">${i + 1}</span>
+        <span>${escHtml(t)}</span>
+      </li>`).join('');
+    wrap.innerHTML += `
+      <div class="ai-section ai-sec-anomalies">
+        <div class="ai-section-header">
+          <span class="ai-section-icon">⚠️</span>
+          <span class="ai-section-title">주의사항</span>
+        </div>
+        <ul class="ai-item-list">${items}</ul>
+      </div>`;
+  }
+
+  const recs = Array.isArray(ai.recommendations) ? ai.recommendations : [];
+  if (recs.length) {
+    const items = recs.map((t, i) => `
+      <li>
+        <span class="ai-item-num">${i + 1}</span>
+        <span>${escHtml(t)}</span>
+      </li>`).join('');
+    wrap.innerHTML += `
+      <div class="ai-section ai-sec-recommendations">
+        <div class="ai-section-header">
+          <span class="ai-section-icon">✅</span>
+          <span class="ai-section-title">조언</span>
+        </div>
+        <ul class="ai-item-list">${items}</ul>
       </div>`;
   }
 }
+
+function escHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function fmtNum(v) {
+  if (v === null || v === undefined) return '—';
+  return Math.round(Number(v)).toLocaleString('ko-KR');
+}
+
+function fmtCell(v) {
+  const s = String(v ?? '').trim();
+  if (s === '' || s === 'nan' || s === 'NaN' || s === 'None') return '—';
+  const clean = s.replace(/,/g, '');
+  if (/^-?\d+(\.\d+)?$/.test(clean)) {
+    return Math.round(parseFloat(clean)).toLocaleString('ko-KR');
+  }
+  return escHtml(s);
+}
+
+function _tcss(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+function _tickColor()  { return _tcss('--chart-tick')  || '#475569'; }
+function _gridColor()  { return _tcss('--chart-grid')  || 'rgba(255,255,255,0.04)'; }
 
 function renderCharts(charts) {
   const grid = $('chartsGrid');
@@ -860,7 +1453,9 @@ function renderCharts(charts) {
     grid.innerHTML += `
       <div class="chart-card">
         <div class="chart-title">
-          <span class="ct-dot" style="background:${p.dot}"></span>${chart.title}
+          <span class="ct-dot" style="background:${p.dot}"></span>
+          <span style="flex:1">${chart.title}</span>
+          <button class="btn-chart-detail" data-key="${key}" data-title="${chart.title.replace(/"/g,'&quot;')}">자세히 보기</button>
         </div>
         <div class="chart-container"><canvas id="${id}"></canvas></div>
       </div>`;
@@ -887,22 +1482,34 @@ function renderCharts(charts) {
         options: {
           responsive: true, maintainAspectRatio: false,
           plugins: {
-            legend: { display: false },
+            legend: {
+              display: true,
+              labels: {
+                color: '#94a3b8', font: { size: 12, family: 'Inter' },
+                boxWidth: 10, padding: 14,
+              }
+            },
             tooltip: {
               backgroundColor: 'rgba(13,13,24,0.92)',
               borderColor: 'rgba(255,255,255,0.08)', borderWidth: 1,
               titleColor: '#f1f5f9', bodyColor: '#94a3b8',
               padding: 10, cornerRadius: 8,
+              callbacks: {
+                label: ctx => Math.round(ctx.parsed.y).toLocaleString('ko-KR'),
+              }
             }
           },
           scales: {
             x: {
-              ticks: { color:'#475569', maxTicksLimit:10, font:{size:11,family:'Inter'} },
-              grid:  { color:'rgba(255,255,255,0.04)', drawBorder: false },
+              ticks: { color: _tickColor(), maxTicksLimit:10, font:{size:11,family:'Inter'} },
+              grid:  { color: _gridColor(), drawBorder: false },
             },
             y: {
-              ticks: { color:'#475569', font:{size:11,family:'Inter'} },
-              grid:  { color:'rgba(255,255,255,0.04)', drawBorder: false },
+              ticks: {
+                color: _tickColor(), font:{size:11,family:'Inter'},
+                callback: v => Math.round(v).toLocaleString('ko-KR'),
+              },
+              grid: { color: _gridColor(), drawBorder: false },
             }
           }
         }
@@ -913,32 +1520,389 @@ function renderCharts(charts) {
 
 function renderStats(stats) {
   const t = $('statsTable');
-  const fmt = v => typeof v === 'number' ? v.toLocaleString() : (v ?? '—');
+  const fmt = v => (v !== undefined && v !== null) ? fmtNum(v) : '—';
   if (!Object.keys(stats).length) {
     t.innerHTML = '<tr><td style="color:var(--text-3);padding:20px;font-style:italic">수치 컬럼이 없습니다.</td></tr>';
     return;
   }
   let html = '<thead><tr><th>컬럼명</th><th>평균</th><th>최대값</th><th>최소값</th><th>합계</th><th>표준편차</th></tr></thead><tbody>';
   Object.entries(stats).forEach(([col, s]) => {
-    html += `<tr><td>${col}</td><td>${fmt(s.mean)}</td><td>${fmt(s.max)}</td><td>${fmt(s.min)}</td><td>${fmt(s.sum)}</td><td>${fmt(s.std)}</td></tr>`;
+    html += `<tr><td>${escHtml(col)}</td><td>${fmt(s.mean)}</td><td>${fmt(s.max)}</td><td>${fmt(s.min)}</td><td>${fmt(s.sum)}</td><td>${fmt(s.std)}</td></tr>`;
   });
   t.innerHTML = html + '</tbody>';
 }
 
 function renderPreview(preview) {
+  _previewAll = preview;
+  _previewExpanded = false;
+  _drawPreview();
+}
+
+function _drawPreview() {
   const t = $('previewTable');
-  if (!preview.length) {
+  const footer = $('previewFooter');
+  const toggleBtn = $('previewToggleBtn');
+  const sub = $('previewSub');
+
+  if (!_previewAll.length) {
     t.innerHTML = '<tr><td style="color:var(--text-3);padding:20px;font-style:italic">미리보기 데이터 없음</td></tr>';
+    footer.style.display = 'none';
     return;
   }
-  const cols = Object.keys(preview[0]);
+
+  const rows = _previewExpanded ? _previewAll : _previewAll.slice(0, 10);
+  const cols = Object.keys(_previewAll[0]);
+
   let html = '<thead><tr><th class="preview-th row-num">#</th>'
-    + cols.map(c => `<th class="preview-th">${c}</th>`).join('') + '</tr></thead><tbody>';
-  preview.forEach((row, i) => {
-    html += `<tr><td class="row-num">${i + 1}</td>` + cols.map(c => `<td>${row[c] ?? ''}</td>`).join('') + '</tr>';
+    + cols.map(c => `<th class="preview-th">${escHtml(c)}</th>`).join('')
+    + '</tr></thead><tbody>';
+  rows.forEach((row, i) => {
+    html += `<tr><td class="row-num">${i + 1}</td>`
+      + cols.map(c => `<td>${fmtCell(row[c])}</td>`).join('')
+      + '</tr>';
   });
   t.innerHTML = html + '</tbody>';
+
+  if (_previewAll.length > 10) {
+    footer.style.display = 'block';
+    if (_previewExpanded) {
+      toggleBtn.textContent = '접기 ▲';
+      sub.textContent = `전체 ${_previewAll.length}행`;
+    } else {
+      toggleBtn.textContent = `자세히 보기 (전체 ${_previewAll.length}행) ▼`;
+      sub.textContent = '상위 10행';
+    }
+  } else {
+    footer.style.display = 'none';
+    sub.textContent = `전체 ${_previewAll.length}행`;
+  }
 }
+
+$('previewToggleBtn').addEventListener('click', () => {
+  _previewExpanded = !_previewExpanded;
+  _drawPreview();
+  if (!_previewExpanded) {
+    $('previewTable').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+});
+
+/* ── Chart Detail Button (event delegation) ─────────────────────────── */
+$('chartsGrid').addEventListener('click', e => {
+  const btn = e.target.closest('.btn-chart-detail');
+  if (btn) openChartModal(btn.dataset.key, btn.dataset.title);
+});
+
+/* ── Modal State ─────────────────────────────────────────────────────── */
+let _mKey    = null;
+let _mTitle  = '';
+let _mPeriod = 'day';
+let _mCtype  = 'line';
+let _mStart  = '';
+let _mEnd    = '';
+let _mLabels = [];
+let _mData   = [];
+let _mChart  = null;
+
+const MPAL = {
+  sales_trend:      { bg:'rgba(99,102,241,0.14)',  bar:'rgba(99,102,241,0.75)',  border:'#818cf8' },
+  inventory_status: { bg:'rgba(251,191,36,0.14)',  bar:'rgba(251,191,36,0.75)',  border:'#fbbf24' },
+  orders_trend:     { bg:'rgba(167,139,250,0.14)', bar:'rgba(167,139,250,0.75)', border:'#a78bfa' },
+  product_sales:    { bg:'rgba(52,211,153,0.14)',  bar:'rgba(52,211,153,0.75)',  border:'#34d399' },
+  general:          { bg:'rgba(244,114,182,0.14)', bar:'rgba(244,114,182,0.75)', border:'#f472b6' },
+};
+
+/* ── Open / Close ────────────────────────────────────────────────────── */
+function openChartModal(key, title) {
+  _mKey   = key;
+  _mTitle = title;
+  _mPeriod = 'day';
+  _mCtype  = (key === 'product_sales') ? 'bar' : 'line';
+  _mStart  = '';
+  _mEnd    = '';
+
+  $('modalTitle').textContent = title;
+  $('modalStartDate').value   = '';
+  $('modalEndDate').value     = '';
+
+  // Reset UI state
+  _setActive('periodTabs',        '[data-period]', _mPeriod);
+  _setActive('.quick-dates',      '[data-quick]',  'all');
+  _setActive('.chart-type-btns',  '[data-ctype]',  _mCtype);
+
+  // Hide date/period controls for product charts
+  const isProduct = key === 'product_sales';
+  $('periodTabs').style.display = isProduct ? 'none' : '';
+  document.querySelector('.quick-dates').style.display  = isProduct ? 'none' : '';
+  document.querySelector('.date-range').style.display   = isProduct ? 'none' : '';
+
+  $('chartModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  // rAF ensures canvas has layout dimensions before Chart.js renders
+  requestAnimationFrame(() => requestAnimationFrame(() => fetchModalData()));
+}
+
+function closeChartModal() {
+  $('chartModal').classList.remove('open');
+  document.body.style.overflow = '';
+  if (_mChart) { _mChart.destroy(); _mChart = null; }
+}
+
+function _setActive(parentId, sel, activeVal) {
+  const parent = document.getElementById(parentId) || document.querySelector(parentId);
+  if (!parent) return;
+  parent.querySelectorAll(sel).forEach(btn => {
+    const v = btn.dataset.period || btn.dataset.quick || btn.dataset.ctype;
+    btn.classList.toggle('active', v === activeVal);
+  });
+}
+
+/* ── Period / QuickDate / ChartType Controls ─────────────────────────── */
+$('periodTabs').addEventListener('click', e => {
+  const btn = e.target.closest('[data-period]');
+  if (!btn) return;
+  _mPeriod = btn.dataset.period;
+  _setActive('periodTabs', '[data-period]', _mPeriod);
+  fetchModalData();
+});
+
+document.querySelector('.quick-dates').addEventListener('click', e => {
+  const btn = e.target.closest('[data-quick]');
+  if (!btn) return;
+  const q = btn.dataset.quick;
+  _setActive('.quick-dates', '[data-quick]', q);
+  if (q === 'all') {
+    _mStart = ''; _mEnd = '';
+    $('modalStartDate').value = '';
+    $('modalEndDate').value   = '';
+  } else {
+    const today = new Date();
+    const from  = new Date(today);
+    from.setDate(today.getDate() - parseInt(q));
+    _mStart = from.toISOString().slice(0, 10);
+    _mEnd   = today.toISOString().slice(0, 10);
+    $('modalStartDate').value = _mStart;
+    $('modalEndDate').value   = _mEnd;
+  }
+  fetchModalData();
+});
+
+$('modalStartDate').addEventListener('change', () => {
+  _mStart = $('modalStartDate').value;
+  document.querySelectorAll('.quick-date-btn').forEach(b => b.classList.remove('active'));
+  fetchModalData();
+});
+$('modalEndDate').addEventListener('change', () => {
+  _mEnd = $('modalEndDate').value;
+  document.querySelectorAll('.quick-date-btn').forEach(b => b.classList.remove('active'));
+  fetchModalData();
+});
+
+document.querySelector('.chart-type-btns').addEventListener('click', e => {
+  const btn = e.target.closest('[data-ctype]');
+  if (!btn) return;
+  _mCtype = btn.dataset.ctype;
+  _setActive('.chart-type-btns', '[data-ctype]', _mCtype);
+  renderModalChart(_mLabels, _mData);
+});
+
+/* ── Fetch & Render ──────────────────────────────────────────────────── */
+async function fetchModalData() {
+  if (!currentFileId || !_mKey) return;
+  $('modalLoading').classList.add('show');
+
+  const params = new URLSearchParams({ chart_key: _mKey, period: _mPeriod });
+  if (_mStart) params.set('start_date', _mStart);
+  if (_mEnd)   params.set('end_date',   _mEnd);
+
+  try {
+    const resp = await fetch(`/chart-data/${currentFileId}?${params}`);
+    const res  = await resp.json();
+    if (res.labels && res.data) {
+      _mLabels = res.labels;
+      _mData   = res.data;
+      renderModalChart(_mLabels, _mData);
+    }
+  } catch (err) {
+    console.error('차트 데이터 로딩 실패:', err);
+  } finally {
+    $('modalLoading').classList.remove('show');
+  }
+}
+
+function renderModalChart(labels, data) {
+  const canvas = $('modalChart');
+  if (!canvas) return;
+  if (_mChart) { _mChart.destroy(); _mChart = null; }
+
+  const p     = MPAL[_mKey] || MPAL.general;
+  const isBar = _mCtype === 'bar';
+  const type  = _mCtype === 'area' ? 'line' : _mCtype;
+
+  _mChart = new Chart(canvas, {
+    type,
+    data: {
+      labels,
+      datasets: [{
+        label: _mTitle,
+        data,
+        backgroundColor: isBar ? p.bar : p.bg,
+        borderColor: p.border,
+        borderWidth: isBar ? 0 : 2,
+        borderRadius: isBar ? 6 : 0,
+        fill: _mCtype === 'area',
+        tension: 0.42,
+        pointRadius: labels.length > 60 ? 0 : 4,
+        pointHoverRadius: 6,
+        pointBackgroundColor: p.border,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          labels: { color:'#94a3b8', font:{size:13,family:'Inter'}, boxWidth:12, padding:16 }
+        },
+        tooltip: {
+          backgroundColor: 'rgba(13,13,24,0.95)',
+          borderColor: 'rgba(255,255,255,0.1)', borderWidth:1,
+          titleColor:'#f1f5f9', bodyColor:'#94a3b8',
+          padding:13, cornerRadius:10,
+          callbacks: {
+            title: items => fmtKorLabel(items[0].label),
+            label: item  => `  ${Math.round(item.parsed.y).toLocaleString('ko-KR')}`,
+          }
+        }
+      },
+      scales: {
+        x: {
+          ticks: { color: _tickColor(), maxTicksLimit:14, font:{size:12,family:'Inter'} },
+          grid:  { color: _gridColor() },
+        },
+        y: {
+          ticks: {
+            color: _tickColor(), font:{size:12,family:'Inter'},
+            callback: v => Math.round(v).toLocaleString('ko-KR'),
+          },
+          grid: { color: _gridColor() },
+        }
+      }
+    }
+  });
+}
+
+function fmtKorLabel(label) {
+  if (!label) return label;
+  const m = label.match(/^(\d{4})-(\d{2})$/);
+  if (m) return `${m[1]}년 ${parseInt(m[2])}월`;
+  const d = label.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (d) return `${d[1]}년 ${parseInt(d[2])}월 ${parseInt(d[3])}일`;
+  const w = label.match(/^(\d{4}-\d{2}-\d{2})\/\d{4}-\d{2}-\d{2}$/);
+  if (w) {
+    const dt = new Date(w[1]);
+    return `${dt.getFullYear()}년 ${dt.getMonth()+1}월 ${Math.ceil(dt.getDate()/7)}주차`;
+  }
+  return label;
+}
+
+/* ── Export ──────────────────────────────────────────────────────────── */
+$('btnModalExport').addEventListener('click', async () => {
+  if (!currentFileId || !_mLabels.length) return;
+  try {
+    const resp = await fetch(`/chart-export/${currentFileId}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ labels: _mLabels, data: _mData, title: _mTitle }),
+    });
+    if (!resp.ok) throw new Error();
+    const blob = await resp.blob();
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href = url; a.download = `${_mTitle}.xlsx`;
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a); URL.revokeObjectURL(url);
+  } catch {
+    alert('엑셀 내보내기 중 오류가 발생했습니다.');
+  }
+});
+
+/* ── Modal Close Events ──────────────────────────────────────────────── */
+$('modalCloseBtn').addEventListener('click', closeChartModal);
+$('chartModal').addEventListener('click', e => {
+  if (e.target === $('chartModal')) closeChartModal();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeChartModal();
+});
+
+/* ResizeObserver: 모달 크기 변경 시 차트 재조정 */
+new ResizeObserver(() => {
+  if (_mChart) _mChart.resize();
+}).observe($('chartModal'));
+
+/* ══ Theme System ════════════════════════════════════════════════════ */
+const THEMES = [
+  { id: 'dark-navy',      name: '다크 네이비',    swatch: 'linear-gradient(135deg,#0a0a0f,#1a1a2e)',  dark: true  },
+  { id: 'pure-black',     name: '퓨어 블랙',      swatch: 'linear-gradient(135deg,#000000,#111111)',  dark: true  },
+  { id: 'deep-green',     name: '딥 그린',        swatch: 'linear-gradient(135deg,#0a1a0a,#0d2b0d)',  dark: true  },
+  { id: 'light',          name: '라이트',         swatch: 'linear-gradient(135deg,#f8fafc,#e2e8f0)',  dark: false },
+  { id: 'midnight-blue',  name: '미드나잇 블루',  swatch: 'linear-gradient(135deg,#0d1b2a,#1b2838)',  dark: true  },
+  { id: 'dark-purple',    name: '다크 퍼플',      swatch: 'linear-gradient(135deg,#13001a,#1e0029)',  dark: true  },
+];
+
+let _activeTheme = localStorage.getItem('theme') || 'dark-navy';
+
+function buildThemeList() {
+  $('themeList').innerHTML = THEMES.map(t => `
+    <div class="theme-item ${t.id === _activeTheme ? 'active' : ''}"
+         data-theme-id="${t.id}">
+      <span class="theme-swatch" style="background:${t.swatch}"></span>
+      <span class="theme-item-name">${t.name}</span>
+      <span class="theme-check">✓</span>
+    </div>`).join('');
+}
+
+function applyTheme(id) {
+  _activeTheme = id;
+  document.documentElement.dataset.theme = id === 'dark-navy' ? '' : id;
+  localStorage.setItem('theme', id);
+  buildThemeList();
+  // 메인 차트 재렌더: 색상 반영
+  Object.entries(chartInstances).forEach(([key, inst]) => {
+    const s = inst.options.scales;
+    if (s) {
+      const tc = _tickColor(); const gc = _gridColor();
+      if (s.x) { s.x.ticks.color = tc; s.x.grid.color = gc; }
+      if (s.y) { s.y.ticks.color = tc; s.y.grid.color = gc; }
+    }
+    inst.update('none');
+  });
+  // 모달 차트도 열려있으면 재렌더
+  if (_mChart && _mLabels.length) renderModalChart(_mLabels, _mData);
+}
+
+function initTheme() {
+  applyTheme(_activeTheme);
+}
+
+/* 테마 패널 토글 */
+$('btnTheme').addEventListener('click', e => {
+  e.stopPropagation();
+  $('themePanel').classList.toggle('open');
+});
+
+$('themeList').addEventListener('click', e => {
+  const item = e.target.closest('[data-theme-id]');
+  if (!item) return;
+  applyTheme(item.dataset.themeId);
+  $('themePanel').classList.remove('open');
+});
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('.theme-wrap')) $('themePanel').classList.remove('open');
+});
+
+buildThemeList();
+initTheme();
 </script>
 </body>
 </html>
